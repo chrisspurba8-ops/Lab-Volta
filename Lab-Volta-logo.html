@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Lab Volta by Chriss Purba</title>
+<meta name="claude:search" content="Aplikasi kimia untuk belajar elektrokimia. Pilih dua setengah-sel dari deret Volta untuk memprediksi apakah reaksi redoks spontan, lengkap dengan persamaan reaksi, E° sel, dan notasi sel. Ada lab virtual untuk mencelupkan keping logam ke larutan garam dan mencatat pengamatan. Mirip kalkulator potensial elektroda standar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230b2344'/%3E%3Cpath d='M37 15h26M43 15v28L25 76q-5 9 6 9h38q11 0 6-9L57 43V15' fill='%23147be8' stroke='%23b8eaff' stroke-width='4'/%3E%3Cpath d='M48 65l10-17-9 2 6-14-16 21 9-1z' fill='%23ffcf42'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#eaf0f4;--card:#fff;--ink:#0e1b26;--mut:#55677a;--line:#d3dde6;--red:#2447d8;--redbg:#e3e9ff;--ox:#b4541f;--oxbg:#fdebdd;--ok:#146c3a;--okbg:#d9f4e3;--no:#a61e2e;--nobg:#fde1e4;--water:rgba(140,195,230,.22);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b141c;--card:#121f2b;--ink:#e6eef5;--mut:#9bb0c3;--line:#243646;--red:#8da8ff;--redbg:#1c2c57;--ox:#f0955c;--oxbg:#40251a;--ok:#6fdb9c;--okbg:#12361f;--no:#ff8e9a;--nobg:#451a20}}
+:root[data-theme="dark"]{--bg:#0b141c;--card:#121f2b;--ink:#e6eef5;--mut:#9bb0c3;--line:#243646;--red:#8da8ff;--redbg:#1c2c57;--ox:#f0955c;--oxbg:#40251a;--ok:#6fdb9c;--okbg:#12361f;--no:#ff8e9a;--nobg:#451a20}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:720px;margin:0 auto;padding:18px 14px 40px}
+.brand{display:flex;align-items:center;gap:12px;margin:4px 0 8px}
+.brand-icon{width:54px;height:54px;flex:0 0 54px;border-radius:14px;box-shadow:0 5px 14px rgba(20,80,180,.18)}
+h1{font:700 26px/1.15 "Avenir Next","Segoe UI",sans-serif;margin:0;letter-spacing:-.01em}
+@media(max-width:380px){.brand-icon{width:46px;height:46px;flex-basis:46px}.brand{gap:9px}h1{font-size:23px}}
+h2{font-size:17px;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 14px;font-size:15px}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px}
+.tabs button{flex:1;border:0;background:none;color:var(--mut);font:600 15px inherit;font-family:inherit;padding:10px 6px;border-radius:9px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.sel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:13px;color:var(--mut);display:block}
+select{width:100%;margin-top:4px;padding:10px 8px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.lr b{color:var(--red)}.lo b{color:var(--ox)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.badge{display:inline-block;padding:5px 12px;border-radius:99px;font-weight:700;font-size:15px}
+.b-ok{background:var(--okbg);color:var(--ok)}.b-no{background:var(--nobg);color:var(--no)}
+.eq{font-size:18px;font-weight:600;margin:10px 0;overflow-x:auto;white-space:nowrap}
+.half{border-left:4px solid var(--line);padding:2px 0 2px 10px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.half.r{border-color:var(--red)}.half.o{border-color:var(--ox)}
+.half small{display:block;color:var(--mut);font-size:13px}
+.big{font-size:22px;font-weight:700}
+.note{color:var(--mut);font-size:14px;margin:8px 0 0}
+.row{display:grid;grid-template-columns:120px 1fr 64px;align-items:center;gap:8px;width:100%;border:1px solid transparent;background:none;color:inherit;font:inherit;padding:5px 6px;border-radius:9px;cursor:pointer;text-align:left;position:relative}
+.row:hover{background:var(--bg)}
+.row.a{border-color:var(--red);background:var(--redbg)}.row.b{border-color:var(--ox);background:var(--oxbg)}
+.bar{height:12px;position:relative}
+.bar:before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line)}
+.bar i{position:absolute;top:0;height:12px;border-radius:3px;background:var(--mut);opacity:.55}
+.row.a .bar i{background:var(--red);opacity:1}.row.b .bar i{background:var(--ox);opacity:1}
+.ev{text-align:right;font-size:14px}
+.tag{position:absolute;right:6px;top:-9px;font-size:11px;padding:0 6px;border-radius:6px;color:#fff;display:none}
+.row.a .tag{display:block;background:var(--red)}.row.b .tag{display:block;background:var(--ox)}
+.ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin:0 6px 4px}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lab .full{grid-column:1/-1}
+.go{width:100%;padding:12px;border:0;border-radius:10px;background:var(--red);color:var(--bg);font:700 16px inherit;font-family:inherit;cursor:pointer}
+.go.alt{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:600}
+.btns{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:12px}
+svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.glass{fill:none;stroke:var(--mut);stroke-width:3}
+#sol{fill:var(--water);transition:fill 2.2s ease}
+#coat{opacity:0;transition:opacity 2.2s ease}
+#strip{transition:transform 2.2s ease;transform-box:fill-box;transform-origin:center}
+.bub{fill:none;stroke:var(--mut);stroke-width:1.5;opacity:0}
+.on .bub{animation:rise 1.6s linear infinite}
+@keyframes rise{from{transform:translateY(0);opacity:.9}to{transform:translateY(-75px);opacity:0}}
+@media (prefers-reduced-motion:reduce){#sol,#coat,#strip{transition:none}.on .bub{animation:none;opacity:.8}}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:460px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:600}
+.empty{color:var(--mut);font-size:14px;margin:0}
+.mini{padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px inherit;font-family:inherit;cursor:pointer;margin-top:10px;margin-right:6px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">
+<svg class="brand-icon" viewBox="0 0 100 100" role="img" aria-label="Logo Lab Volta" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="bgv" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#123b75"/><stop offset="1" stop-color="#07172f"/></linearGradient><linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#46d7ff"/><stop offset="1" stop-color="#1479e8"/></linearGradient></defs>
+<rect width="100" height="100" rx="19" fill="url(#bgv)"/>
+<circle cx="76" cy="23" r="13" fill="#163d6b" stroke="#58cfff" stroke-width="2"/>
+<path d="M70 23h12M76 17v12" stroke="#b4f4ff" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M37 17h20M43 17v27L25 76q-4 8 6 8h35q10 0 6-8L54 44V17" fill="#0b2344" stroke="#b8eaff" stroke-width="4" stroke-linejoin="round"/>
+<path d="M32 69l-6 9q-2 5 5 5h35q7 0 5-5l-8-13z" fill="url(#liq)"/>
+<path d="M47 64l8-16-9 2 6-14-15 20 9-1z" fill="#ffcf42" stroke="#fff0a0" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="29" cy="28" r="3" fill="#51d5ff"/><circle cx="69" cy="53" r="2.5" fill="#ffcb3f"/><path d="M18 43l5 5m-5 0l5-5" stroke="#55cfff" stroke-width="2" stroke-linecap="round"/>
+</svg>
+<h1>Lab Volta by Chriss Purba</h1>
+</div>
+<p class="sub">Prediksi apakah reaksi redoks berlangsung spontan, lalu buktikan di lab virtual.</p>
+<div class="tabs" role="tablist">
+<button role="tab" id="tb1" aria-selected="true" data-t="1">Deret Volta</button>
+<button role="tab" id="tb2" aria-selected="false" data-t="2">Lab Virtual</button>
+</div>
+
+<section id="t1">
+<div class="card">
+<div class="sel">
+<label class="lr">Reduktor <b>(dioksidasi)</b><select id="sa"></select></label>
+<label class="lo">Oksidator <b>(direduksi)</b><select id="sb"></select></label>
+</div>
+<div id="res"></div>
+</div>
+<div class="card">
+<h2>Deret Volta</h2>
+<p class="note" style="margin:0 0 8px">Ketuk baris untuk memilih: ketukan pertama menjadi reduktor, kedua menjadi oksidator.</p>
+<div class="ends"><span>↑ Reduktor kuat (E° kecil)</span></div>
+<div id="series"></div>
+<div class="ends"><span>↓ Oksidator kuat (E° besar)</span></div>
+</div>
+</section>
+
+<section id="t2" hidden>
+<div class="card">
+<div class="lab">
+<label class="lr">Keping logam <select id="lm"></select></label>
+<label class="lo">Larutan <select id="ls"></select></label>
+<label class="full">Prediksimu sebelum percobaan
+<select id="lp"><option value="">Belum memilih</option><option value="y">Akan bereaksi</option><option value="n">Tidak bereaksi</option></select></label>
+</div>
+<svg viewBox="0 0 220 230" width="260" role="img" aria-label="Gelas kimia berisi larutan dengan keping logam">
+<path id="sol" d="M42 80H178V200Q178 213 165 213H55Q42 213 42 200Z"/>
+<rect id="strip" x="103" y="8" width="14" height="142" rx="2" fill="#a9b0b6"/>
+<rect id="coat" x="101" y="80" width="18" height="70" rx="3" fill="#b87333"/>
+<path class="glass" d="M40 20V200Q40 215 55 215H165Q180 215 180 200V20"/>
+<g id="bubs"><circle class="bub" cx="92" cy="140" r="3" style="animation-delay:0s"/><circle class="bub" cx="128" cy="148" r="4" style="animation-delay:.5s"/><circle class="bub" cx="96" cy="120" r="2.5" style="animation-delay:1s"/><circle class="bub" cx="124" cy="130" r="3" style="animation-delay:.25s"/><circle class="bub" cx="88" cy="150" r="2" style="animation-delay:.8s"/></g>
+</svg>
+<div class="btns"><button class="go" id="run">Celupkan keping</button><button class="go alt" id="rst">Ulangi</button></div>
+<div id="obs" class="note" aria-live="polite">Pilih logam dan larutan, lalu celupkan keping.</div>
+</div>
+<div class="card">
+<h2>Data percobaan</h2>
+<div id="log"></div>
+<button class="mini" id="cp" hidden>Salin tabel</button><button class="mini" id="clr" hidden>Hapus data</button>
+<span id="cpm" class="note"></span>
+</div>
+</section>
+</main>
+<script>
+const W='rgba(140,195,230,.22)';
+const M=(k,ion,e,n,nm,col,o)=>Object.assign({k,red:k,ion,e,n,a:1,b:1,nm,col,sol:W,sn:'tak berwarna',dn:'abu-abu',salt:''},o||{});
+const C=[M('Li','Li⁺',-3.04,1,'Litium','#c8ccd0'),M('K','K⁺',-2.92,1,'Kalium','#c8ccd0'),M('Ca','Ca²⁺',-2.87,2,'Kalsium','#c8ccd0'),M('Na','Na⁺',-2.71,1,'Natrium','#c8ccd0'),
+M('Mg','Mg²⁺',-2.37,2,'Magnesium','#c9ccd0',{salt:'MgSO₄'}),M('Al','Al³⁺',-1.66,3,'Aluminium','#d4d7db'),M('Zn','Zn²⁺',-0.76,2,'Seng','#a9b0b6',{salt:'ZnSO₄'}),
+M('Fe','Fe²⁺',-0.44,2,'Besi','#7c828a',{salt:'FeSO₄',sol:'rgba(130,200,120,.45)',sn:'hijau pucat',dn:'abu-abu gelap'}),
+M('Ni','Ni²⁺',-0.25,2,'Nikel','#b9bec4',{salt:'NiSO₄',sol:'rgba(70,190,110,.5)',sn:'hijau',dn:'keperakan'}),M('Sn','Sn²⁺',-0.14,2,'Timah','#bfc4c9'),
+M('Pb','Pb²⁺',-0.13,2,'Timbal','#6e7480',{salt:'Pb(NO₃)₂'}),
+Object.assign(M('H','H⁺',0,2,'Hidrogen','#ffffff',{salt:'HCl'}),{red:'H₂',a:2,b:1}),
+M('Cu','Cu²⁺',0.34,2,'Tembaga','#b87333',{salt:'CuSO₄',sol:'rgba(40,120,235,.55)',sn:'biru',dn:'cokelat kemerahan'}),
+M('Ag','Ag⁺',0.80,1,'Perak','#dfe3e8',{salt:'AgNO₃',dn:'keperakan'}),M('Au','Au³⁺',1.50,3,'Emas','#e0b43a')];
+const X=(k,red,ion,e,n,ox,rd,t,lab)=>({k,red,ion,e,n,ox,rd,t,lab,nm:'',col:'#fff',sol:W,sn:'tak berwarna',dn:'',salt:''});
+C.push(M('Ba','Ba²⁺',-2.90,2,'Barium','#c8ccd0'),M('Mn','Mn²⁺',-1.18,2,'Mangan','#a9a29a'),
+M('Cr','Cr³⁺',-0.74,3,'Kromium','#9aa3ab',{salt:'CrCl₃',sol:'rgba(80,160,100,.5)',sn:'hijau',dn:'abu-abu mengilap'}),
+M('Cd','Cd²⁺',-0.40,2,'Kadmium','#b8bdc2',{salt:'CdSO₄',dn:'abu-abu keperakan'}),
+M('Co','Co²⁺',-0.28,2,'Kobalt','#8f9aa8',{salt:'CoCl₂',sol:'rgba(230,100,150,.45)',sn:'merah muda',dn:'abu-abu kebiruan'}),
+M('Hg','Hg²⁺',0.85,2,'Raksa','#cfd4da',{salt:'Hg(NO₃)₂',dn:'keperakan (cairan)'}),
+X('F2','F⁻','F₂',2.87,2,[[1,'F₂']],[[2,'F⁻']],'g'),X('Cl2','Cl⁻','Cl₂',1.36,2,[[1,'Cl₂']],[[2,'Cl⁻']],'g'),
+X('Br2','Br⁻','Br₂',1.07,2,[[1,'Br₂']],[[2,'Br⁻']],'g'),X('I2','I⁻','I₂',0.54,2,[[1,'I₂']],[[2,'I⁻']],'g'),
+X('MnO4','Mn²⁺','MnO₄⁻',1.51,5,[[1,'MnO₄⁻'],[8,'H⁺']],[[1,'Mn²⁺'],[4,'H₂O']],'a','MnO₄⁻/Mn²⁺ (asam)'),
+X('Cr2O7','Cr³⁺','Cr₂O₇²⁻',1.33,6,[[1,'Cr₂O₇²⁻'],[14,'H⁺']],[[2,'Cr³⁺'],[7,'H₂O']],'a','Cr₂O₇²⁻/Cr³⁺ (asam)'),
+X('O2','H₂O','O₂',1.23,4,[[1,'O₂'],[4,'H⁺']],[[2,'H₂O']],'g','O₂/H₂O (asam)'),
+X('Fe3','Fe²⁺','Fe³⁺',0.77,1,[[1,'Fe³⁺']],[[1,'Fe²⁺']],'a'),X('Cu1','Cu⁺','Cu²⁺',0.16,1,[[1,'Cu²⁺']],[[1,'Cu⁺']],'a'),
+X('Sn4','Sn²⁺','Sn⁴⁺',0.15,2,[[1,'Sn⁴⁺']],[[1,'Sn²⁺']],'a'));
+Object.assign(C.find(c=>c.k==='Sn'),{salt:'SnCl₂',dn:'abu-abu keperakan'});
+Object.assign(C.find(c=>c.k==='Au'),{salt:'AuCl₃',sol:'rgba(235,200,60,.5)',sn:'kuning',dn:'kuning keemasan'});
+C.forEach(c=>{c.t=c.t||(c.k==='H'?'g':'m');c.ox=c.ox||[[c.a,c.ion]];c.rd=c.rd||[[c.b,c.red]]});
+C.sort((x,y)=>x.e-y.e);
+const $=s=>document.querySelector(s);
+const sg=x=>(x<0?'−':x>0?'+':'')+Math.abs(x).toFixed(2).replace('.',',');
+const gc=(p,q)=>q?gc(q,p%q):p, lcm=(x,y)=>x*y/gc(x,y);
+const f=(c,s)=>(c>1?c:'')+s, el=n=>n==1?'e⁻':n+'e⁻';
+const ix=k=>C.findIndex(c=>c.k===k);
+function rx(a,b){const n=lcm(a.n,b.n),ma=n/a.n,mc=n/b.n,L=new Map,R=new Map;
+ const add=(m,l,k)=>l.forEach(([c,s])=>m.set(s,(m.get(s)||0)+c*k));
+ add(L,b.ox,mc);add(L,a.rd,ma);add(R,b.rd,mc);add(R,a.ox,ma);
+ L.forEach((v,s)=>{if(R.has(s)){const m=Math.min(v,R.get(s));L.set(s,v-m);R.set(s,R.get(s)-m)}});
+ const j=m=>[...m].filter(([s,v])=>v>0).map(([s,v])=>f(v,s)).join(' + ');
+ const h=(l,k)=>l.map(([c,s])=>f(c*k,s)).join(' + ');
+ return{eq:j(L)+' → '+j(R),an:h(a.rd,ma)+' → '+h(a.ox,ma)+' + '+el(n),ct:h(b.ox,mc)+' + '+el(n)+' → '+h(b.rd,mc)}}
+const nt=(c,an)=>c.t==='m'?(an?c.red+' | '+c.ion:c.ion+' | '+c.red):c.t==='g'?(an?'Pt | '+c.red+' | '+c.ion:c.ion+' | '+c.red+' | Pt'):(an?'Pt | '+c.red+', '+c.ion:c.ion+', '+c.red+' | Pt');
+function notasi(a,b){return nt(a,1)+' ‖ '+nt(b,0)}
+const opt=c=>c.lab||`${c.ion}/${c.red}`;
+let A=ix('Zn'),B=ix('Cu');
+/* ---------- Tab 1 ---------- */
+C.forEach((c,i)=>{const o=(v)=>{const e=document.createElement('option');e.value=i;e.textContent=opt(c)+'  ('+sg(c.e)+' V)';return e};$('#sa').append(o());$('#sb').append(o())});
+const ser=$('#series');
+C.forEach((c,i)=>{const w=Math.abs(c.e)/3.2*50;const bt=document.createElement('button');bt.className='row';bt.dataset.i=i;
+ bt.innerHTML=`<span>${opt(c)}</span><span class="bar"><i style="${c.e<0?'right:50%':'left:50%'};width:${w}%"></i></span><span class="ev">${sg(c.e)} V</span><b class="tag"></b>`;
+ bt.onclick=()=>{if(A!==null&&B===null&&i!==A){B=i}else{A=i;B=null}drawV()};ser.append(bt)});
+$('#sa').onchange=e=>{A=+e.target.value;drawV()};$('#sb').onchange=e=>{B=+e.target.value;drawV()};
+function drawV(){
+ $('#sa').value=A??'';$('#sb').value=B??'';
+ [...ser.children].forEach(r=>{const i=+r.dataset.i;r.className='row'+(i===A?' a':i===B?' b':'');r.querySelector('.tag').textContent=i===A?'reduktor':'oksidator'});
+ const R=$('#res');
+ if(B===null||A===null){R.innerHTML='<p class="note">Pilih oksidator dari deret di bawah atau dari menu.</p>';return}
+ if(A===B){R.innerHTML='<p class="note">Pilih dua setengah-sel yang berbeda.</p>';return}
+ const a=C[A],b=C[B],d=b.e-a.e,sp=d>0,r=rx(a,b);
+ R.innerHTML=`<div style="margin-top:12px"><span class="badge ${sp?'b-ok':'b-no'}">${sp?'Spontan':'Tidak spontan'}</span></div>
+ <div class="eq">${r.eq}</div>
+ <div class="half r"><small>Anode (oksidasi)</small>${r.an}</div>
+ <div class="half o"><small>Katode (reduksi)</small>${r.ct}</div>
+ <div>E°sel = E°oksidator − E°reduktor<br>= (${sg(b.e)}) − (${sg(a.e)}) = <span class="big" style="color:var(${sp?'--ok':'--no'})">${sg(d)} V</span></div>
+ <p class="note">Notasi sel: <b style="color:var(--ink)">${notasi(a,b)}</b></p>${(a.lab||b.lab)?'<p class="note">Setengah-sel bertanda (asam) berlangsung dalam larutan asam, misalnya H₂SO₄ encer.</p>':''}
+ <p class="note">${sp?`${a.red} punya E° lebih kecil daripada ${b.ion}, jadi ${a.red} lebih mudah teroksidasi dan E°sel positif.`
+ :`${a.red} punya E° lebih besar daripada ${b.ion}, jadi E°sel negatif. Yang spontan adalah arah sebaliknya: ${rx(b,a).eq} dengan E°sel ${sg(-d)} V.`}</p>`}
+drawV();
+/* ---------- Tab 2 ---------- */
+const MET=['Mg','Al','Zn','Cr','Fe','Cd','Co','Ni','Sn','Pb','Cu','Ag'],SOL=['Mg','Zn','Cr','Fe','Cd','Co','Ni','Sn','Pb','H','Cu','Hg','Ag','Au'];
+MET.forEach(k=>{const c=C[ix(k)],o=document.createElement('option');o.value=k;o.textContent=`${c.nm} (${k})`;$('#lm').append(o)});
+SOL.forEach(k=>{const c=C[ix(k)],o=document.createElement('option');o.value=k;o.textContent=`${c.salt} (${c.ion})`;$('#ls').append(o)});
+$('#lm').value='Zn';$('#ls').value='Cu';
+let logs=[];
+const cur=()=>[C[ix($('#lm').value)],C[ix($('#ls').value)]];
+function resetLab(){const[a,b]=cur();$('#sol').style.fill=b.sol;$('#strip').setAttribute('fill',a.col);$('#strip').style.transform='scaleX(1)';$('#coat').style.opacity=0;$('#bubs').classList.remove('on');
+ $('#obs').textContent='Pilih logam dan larutan, lalu celupkan keping.'}
+$('#lm').onchange=$('#ls').onchange=resetLab;$('#rst').onclick=resetLab;
+$('#run').onclick=()=>{const[a,b]=cur();resetLab();const d=b.e-a.e,same=a===b,sp=d>0&&!same;
+ setTimeout(()=>{if(sp){$('#strip').style.transform='scaleX(.7)';$('#sol').style.fill=a.sol;
+  if(b.k==='H')$('#bubs').classList.add('on');else{$('#coat').setAttribute('fill',b.col);$('#coat').style.opacity=.95}}},40);
+ let t;
+ if(same)t='Logam dan ion sepasang, jadi tidak ada perubahan.';
+ else if(sp)t=b.k==='H'?`Muncul gelembung gas H₂ di permukaan keping ${a.k}. Keping menipis karena ${a.k} larut menjadi ${a.ion}. Reaksi: ${rx(a,b).eq}.`
+  :`Keping ${a.k} terlapisi endapan ${b.k} berwarna ${b.dn}. Keping menipis karena ${a.k} larut menjadi ${a.ion}. Warna larutan ${b.sn===a.sn?'tetap '+a.sn:'berubah dari '+b.sn+' menjadi '+a.sn}. Reaksi: ${rx(a,b).eq}.`;
+ else t=`Tidak ada perubahan: keping tidak terlapisi dan tidak ada gelembung. ${a.k} bukan reduktor yang cukup kuat untuk mereduksi ${b.ion} (E°sel ${sg(d)} V).`;
+ $('#obs').innerHTML=`<b style="color:var(${sp?'--ok':'--no'})">${sp?'Bereaksi':'Tidak bereaksi'}.</b> ${t}`;
+ const p=$('#lp').value;logs.push({m:`${a.nm} (${a.k})`,s:b.salt,e:sg(d)+' V',h:sp?'Bereaksi':'Tidak bereaksi',p:p?((p==='y')===sp?'Benar':'Salah'):'-'});drawLog()};
+function drawLog(){const L=$('#log');
+ $('#cp').hidden=$('#clr').hidden=!logs.length;
+ if(!logs.length){L.innerHTML='<p class="empty">Belum ada data. Jalankan percobaan pertamamu.</p>';return}
+ L.innerHTML='<div class="tw"><table><tr><th>No</th><th>Logam</th><th>Larutan</th><th>E°sel</th><th>Hasil</th><th>Prediksi</th></tr>'+logs.map((r,i)=>`<tr><td>${i+1}</td><td>${r.m}</td><td>${r.s}</td><td>${r.e}</td><td>${r.h}</td><td>${r.p}</td></tr>`).join('')+'</table></div>'}
+$('#clr').onclick=()=>{logs=[];drawLog();$('#cpm').textContent=''};
+$('#cp').onclick=async()=>{const t=['No\tLogam\tLarutan\tE°sel\tHasil\tPrediksi'].concat(logs.map((r,i)=>[i+1,r.m,r.s,r.e,r.h,r.p].join('\t'))).join('\n');
+ try{await navigator.clipboard.writeText(t);$('#cpm').textContent='Tabel disalin.'}catch(e){$('#cpm').textContent='Tidak bisa menyalin di sini. Salin tabel secara manual.'}};
+drawLog();resetLab();
+/* ---------- Tab ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ $('#t1').hidden=b.dataset.t!=='1';$('#t2').hidden=b.dataset.t!=='2'});
+</script>
+</body>
+</html>
